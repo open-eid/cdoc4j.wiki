@@ -39,4 +39,4 @@ List<DataFile> dataFiles = new CDOCDecrypter()
         .decrypt(new FileInputStream(cdoc));
 ```
 
->**Note** Using PKCS#11 requires the installation of [OpenSC](https://github.com/https://github.com/OpenSC/OpenSC/releases) (or other) smart card/hardware token on the machine. Once installed the PKCS#11 driver path should be specified as the input (i.e. "/usr/local/lib/openpin-opensc-pkcs11.so" for OpenSC installation on UNIX systems)
+>**Note** Using PKCS#11 requires the installation of [OpenSC](https://github.com/OpenSC/OpenSC/releases) (or other) smart card/hardware token on the machine. Once installed the PKCS#11 driver path should be specified as the input (i.e. "/usr/local/lib/openpin-opensc-pkcs11.so" for OpenSC installation on UNIX systems)
