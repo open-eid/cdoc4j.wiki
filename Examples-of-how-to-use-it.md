@@ -1,6 +1,6 @@
-# Creating CDOC documents containing encrypted files
+## Creating CDOC documents containing encrypted files
 
-## CDOC 1.1
+### CDOC 1.1
 ```java
 DataFile dataFile = new DataFile("file_name", "file_content".getBytes()); // file to encrypt
 InputStream certificateInputStream = new FileInputStream("/path/to/recipient/certificate");
@@ -10,7 +10,7 @@ byte[] cdocContent = CDOCBuilder.defaultVersion() // or .version("1.1")
         .build();
 ```
 
-## CDOC 1.0
+### CDOC 1.0
 ```java
 DataFile dataFile = new DataFile("file_name", "file_content".getBytes());
 InputStream certificateInputStream = new FileInputStream("/path/to/recipient/certificate");
@@ -22,9 +22,9 @@ byte[] cdocContent = CDOCBuilder.version("1.0")
 
 >**Note** CDOC 1.0 works only for recipients owning RSA key pair. It is recommended to use CDOC 1.1, because it works out-of-the-box without the knowledge of the recipient's key pair algorithm
 
-# Decryption of files from CDOC documents
+## Decryption of files from CDOC documents
 
-## Using soft certificates
+### Using soft certificates
 ```java
 List<DataFile> dataFiles = new CDOCDecrypter()
         .asRecipient(new FileInputStream("/path/to/your/certificate")) // certificate specification is only need when CDOC contains multiple recipients
@@ -32,7 +32,7 @@ List<DataFile> dataFiles = new CDOCDecrypter()
         .decrypt(new FileInputStream("path/to/cdoc"));
 ```
 
-## Using ID-card
+### Using ID-card
 ```java
 List<DataFile> dataFiles = new CDOCDecrypter()
         .withPkcs11("/path/to/pkcs11/driver", 0, "your PIN1")
