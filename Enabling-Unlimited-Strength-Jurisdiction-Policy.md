@@ -3,8 +3,14 @@
 ### Before Java 8 Update 151
 
 ### Java 8 Update 151 and higher
+The Unlimited Strength Jurisdiction Policy is included but not used by default. To enable it, you need to edit the java.security file in _<java_home>/jre/lib/security_ (for JDK) or _<java_home>/lib/security_ (for JRE).
+Uncomment (or include) the line:
+```bash
+crypto.policy=unlimited
+```
 
 ### Java 9
+Should be enabled by default.
 
 ## OpenJDK
-
+Should be enabled by default.
