@@ -35,7 +35,7 @@ List<DataFile> dataFiles = new CDOCDecrypter()
 ### Decrypting with smart card or other hardware module (using PKCS#11)
 ```java
 List<DataFile> dataFiles = new CDOCDecrypter()
-        .withPkcs11("/path/to/pkcs11/driver", 0, "your PIN1") 
+        .withPkcs11("/path/to/pkcs11/driver", "your PIN1", 0) 
         .decrypt(new FileInputStream(cdoc));
 ```
 
