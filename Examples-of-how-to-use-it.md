@@ -3,20 +3,20 @@
 ### CDOC 1.1
 ```java
 DataFile dataFile = new DataFile("file_name", "file_content".getBytes()); // file to encrypt
-InputStream certificateInputStream = new FileInputStream("/path/to/recipient/certificate");
+InputStream authCertificateInputStream = new FileInputStream("/path/to/recipient/certificate");
 byte[] cdocContent = CDOCBuilder.defaultVersion() // or .version("1.1")
         .withDataFile(dataFile) // this can be chained successively for encryption of multiple files
-        .withRecipient(certificateInputStream) // this can be chained successively for multiple recipients
+        .withRecipient(authCertificateInputStream) // this can be chained successively for multiple recipients
         .build();
 ```
 
 ### CDOC 1.0
 ```java
 DataFile dataFile = new DataFile("file_name", "file_content".getBytes());
-InputStream certificateInputStream = new FileInputStream("/path/to/recipient/certificate");
+InputStream authCertificateInputStream = new FileInputStream("/path/to/recipient/certificate");
 byte[] cdocContent = CDOCBuilder.version("1.0")
         .withDataFile(dataFile) // this can be chained successively for encryption of multiple files
-        .withRecipient(certificateInputStream) // this can be chained successively for multiple recipients
+        .withRecipient(authCertificateInputStream) // this can be chained successively for multiple recipients
         .build();
 ```
 
@@ -27,7 +27,7 @@ byte[] cdocContent = CDOCBuilder.version("1.0")
 ### Using soft certificates
 ```java
 List<DataFile> dataFiles = new CDOCDecrypter()
-        .asRecipient(new FileInputStream("/path/to/your/certificate")) // certificate specification is mandatory when CDOC contains multiple recipients
+        .asRecipient(new FileInputStream("/path/to/your/auth/certificate")) // certificate specification is mandatory when CDOC contains multiple recipients
         .withPrivateKey(new FileInputStream("/path/to/your/private/key"))
         .decrypt(new FileInputStream("path/to/cdoc"));
 ```
