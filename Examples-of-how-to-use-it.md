@@ -30,7 +30,7 @@ CDOCBuilder.version("1.0")
 Token token = new PKCS12Token(new FileInputStream("/path/to/p12/keystore"), "keystore password");
 File cdoc = new File("/path/to/cdoc");
 
-new CDOCDecrypter()
+List<File> decryptedFiles = new CDOCDecrypter()
     .withToken(token)
     .withCDOC(cdoc)
     .decrypt(new File("path/to/directory/where/decrypted/file(s)/will/be/placed"));
@@ -42,7 +42,7 @@ PKCS11TokenParams params = new PKCS11TokenParams("/path/to/pkcs11/driver", "your
 Token token = new PKCS11Token(params);
 File cdoc = new File("/path/to/cdoc");
 
-new CDOCDecrypter()
+List<File> decryptedFiles = new CDOCDecrypter()
     .withToken(token)
     .withCDOC(cdoc)
     .decrypt(new File("path/to/directory/where/decrypted/file(s)/will/be/placed"));
