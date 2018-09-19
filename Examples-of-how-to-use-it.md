@@ -6,19 +6,19 @@ File dataFile = new File("/path/to/file"); // file to be encrypted
 InputStream authCertificateInputStream = new FileInputStream("/path/to/recipient/certificate");
 
 CDOCBuilder.defaultVersion() // or .version("1.1")
-                .withDataFile(dataFile) // this can be chained successively for encryption of multiple files
-                .withRecipient(authCertificateInputStream) // this can be chained successively for multiple recipients
-                .buildToFile(new File("path/to/cdoc/destination"));
+    .withDataFile(dataFile) // this can be chained successively for encryption of multiple files
+    .withRecipient(authCertificateInputStream) // this can be chained successively for multiple recipients
+    .buildToFile(new File("path/to/cdoc/destination"));
 ```
 
 ### CDOC 1.0
 ```java
 File dataFile = new File("/path/to/file"); // file to be encrypted
-InputStream authCertificateInputStream = new FileInputStream("/path/to/recipient/certificate");'
+InputStream authCertificateInputStream = new FileInputStream("/path/to/recipient/certificate");
 CDOCBuilder.version("1.0")
-                .withDataFile(dataFile) // this can be chained successively for encryption of multiple files
-                .withRecipient(authCertificateInputStream) // this can be chained successively for multiple recipients
-                .buildToFile(new File("path/to/cdoc/destination"));
+    .withDataFile(dataFile) // this can be chained successively for encryption of multiple files
+    .withRecipient(authCertificateInputStream) // this can be chained successively for multiple recipients
+    .buildToFile(new File("path/to/cdoc/destination"));
 ```
 
 >**Note** CDOC 1.0 works only for recipients owning RSA key pair. It is recommended to use CDOC 1.1, because it works out-of-the-box without the knowledge of the recipient's key pair algorithm.
